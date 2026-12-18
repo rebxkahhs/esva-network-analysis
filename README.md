@@ -4,9 +4,13 @@
 
 **Supported by and in collaboration with:** The American Institute of Physics & the Lab for Computing Cultural Heritage
 
-**Full interactive report:** [`index.html`](index.html) 
+**View full interactive report:**
+<a href="https://github.com/YOUR_USERNAME/aip-esva-network-analysis">
+   through this GitHub webpage
+</a>
 
-**Notebook:** [`ESVA_Network_Analysis.ipynb`](ESVA_Network_Analysis.ipynb)
+
+**View Notebook:** [`ESVA_Network_Analysis.ipynb`](ESVA_Network_Analysis.ipynb)
 
 ## Summary
 How are scientific subjects connected across historical archival records, and what can these connections reveal about the organization and representation of scientific knowledge?
