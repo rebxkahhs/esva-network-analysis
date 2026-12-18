@@ -40,9 +40,9 @@ The analysis examines how subject topics are distributed across the archive, whi
    
 The notebook also includes visualizations of the network structure and the distribution of frequently occurring content topics as seen below:
 
-[Network sample](figures/network_sample.png)
+[Network sample](network_sample.png)
 
-[Top topics](figures/top_topics_content.png)
+[Top topics](top_topics_content.png)
 
 ## Limitations and Interpretation
 
