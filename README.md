@@ -16,7 +16,8 @@ This project clarifies this question by looking more deeply into how subjects ar
 The analysis examines how subject topics are distributed across the archive, which topics appear most frequently, and how the network's structure changes when generic visual descriptors are excluded. Rather than representing historical collaboration or direct relationships between scientists, this network captures the archive's metadata structure and provides a way to examine how historical scientific materials are categorized and indexed.
 
 ## Data
-`data/ESVA_Metadata_20261201.csv`: 29,802 rows × 21 columns. After dropping 1,942 exact-copy rows and merging one repeated ID, there are **27,859 unique records**. `Subject Topic` is blank for only 78 of them and holds comma-separated topics (428 distinct). 
+
+[ESVA_Metadata_20261201.csv](ESVA_Metadata_20261201.csv) is made up of 29,802 rows × 21 columns. After dropping 1,942 exact-copy rows and merging one repeated ID, there are **27,859 unique records**. `Subject Topic` is blank for only 78 of them and holds comma-separated topics (428 distinct). 
 
 ## Key results (further compute details are in the notebook)
 | Measure | Full vocabulary | Content topics |
