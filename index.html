@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A network analysis of the Emilio Segrè Visual Archives, exploring historical scientific knowledge through archival metadata.">
+
+  <title>Mapping Historical Scientific Knowledge | ESVA</title>
+
+  <style>
+    :root {
+      --navy: #172b40;
+      --blue: #345b78;
+      --accent: #b68a53;
+      --background: #f7f7f4;
+      --white: #ffffff;
+      --text: #273440;
+      --muted: #6c7882;
+      --border: #e4e7e8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--navy);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      background: var(--navy);
+      color: white;
+      padding: 100px 0 90px;
+    }
+
+    .eyebrow {
+      color: #d4b68e;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      max-width: 850px;
+      font-family: Georgia, serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1.12;
+      font-weight: 400;
+      margin-bottom: 24px;
+    }
+
+    .subtitle {
+      max-width: 700px;
+      color: #d4dfe7;
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+    }
+
+    .hero-description {
+      max-width: 650px;
+      color: #bdcbd6;
+      font-size: 0.98rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 30px;
+    }
+
+    .tag {
+      border: 1px solid #587084;
+      color: #e1e9ef;
+      border-radius: 30px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 35px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 11px 19px;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: #ffffff;
+      color: var(--navy);
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: white;
+      border: 1px solid #8294a4;
+    }
+
+    section {
+      padding: 75px 0;
+    }
+
+    .section-label {
+      color: var(--accent);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-weight: 400;
+      color: var(--navy);
+      margin-bottom: 22px;
+    }
+
+    h3 {
+      color: var(--navy);
+      font-size: 1.12rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-bottom: 16px;
+    }
+
+    .intro {
+      max-width: 800px;
+      font-size: 1.04rem;
+      color: #52606b;
+    }
+
+    .question {
+      background: white;
+      border-left: 4px solid var(--accent);
+      padding: 25px 30px;
+      margin-top: 30px;
+      font-family: Georgia, serif;
+      font-size: 1.3rem;
+      color: var(--navy);
+    }
+
+    .stats-section {
+      background: #eef1f2;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .stat {
+      background: white;
+      padding: 25px 20px;
+      border: 1px solid var(--border);
+    }
+
+    .stat-number {
+      font-family: Georgia, serif;
+      font-size: 2.2rem;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .stat-note {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .findings {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-top: 30px;
+    }
+
+    .finding {
+      background: white;
+      padding: 25px;
+      border: 1px solid var(--border);
+    }
+
+    .finding-number {
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .visualizations {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      margin-top: 35px;
+    }
+
+    .figure {
+      background: white;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .figure figcaption {
+      padding: 16px 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .figure figcaption strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .method-box {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 30px;
+      margin-top: 25px;
+    }
+
+    .method-list {
+      padding-left: 22px;
+      color: #52606b;
+    }
+
+    .method-list li {
+      margin-bottom: 10px;
+    }
+
+    .limitations {
+      background: #eef1f2;
+    }
+
+    .limitations-content {
+      max-width: 850px;
+      color: #52606b;
+    }
+
+    .resources {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .resource-link {
+      background: var(--navy);
+      color: white;
+      padding: 13px 20px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .resource-link:hover {
+      background: var(--blue);
+    }
+
+    footer {
+      background: var(--navy);
+      color: #bdcbd6;
+      padding: 35px 0;
+      font-size: 0.83rem;
+    }
+
+    footer strong {
+      color: white;
+    }
+
+    @media (max-width: 750px) {
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .hero {
+        padding: 70px 0;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .findings,
+      .visualizations {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .stat {
+        padding: 17px 12px;
+      }
+
+      .stat-number {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#">ESVA / NETWORK RESEARCH</a>
+
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#findings">Findings</a>
+        <a href="#visualizations">Visualizations</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#resources">Resources</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="eyebrow">Historical Archives · Network Science · Data Analysis</div>
+
+      <h1>Mapping Historical Scientific Knowledge</h1>
+
+      <div class="subtitle">
+        A Network Analysis of the Emilio Segrè Visual Archives
+      </div>
+
+      <p class="hero-description">
+        Exploring how archival records and subject classifications
+        connect, and how cataloging practices shape the structure
+        of historical scientific knowledge.
+      </p>
+
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">NetworkX</span>
+        <span class="tag">Bipartite Networks</span>
+        <span class="tag">Data Visualization</span>
+        <span class="tag">Digital Archives</span>
+      </div>
+
+      <div class="hero-buttons">
+        <a class="button" href="#findings">Explore Findings</a>
+        <a class="button secondary"
+           href="https://github.com/rebxkahhs/esva-network-analysis">
+          View GitHub Repository
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="overview">
+      <div class="container">
+        <div class="section-label">01 / Project Overview</div>
+        <h2>Understanding the structure of archival knowledge</h2>
+
+        <div class="intro">
+          <p>
+            Historical archives preserve valuable records of scientific
+            activity, but the ways these materials are described and
+            categorized influence how researchers discover and interpret
+            them. This project examines the metadata structure of the
+            Emilio Segrè Visual Archives (ESVA), maintained by the
+            American Institute of Physics' Niels Bohr Library & Archives.
+          </p>
+
+          <p>
+            Using a bipartite network, I model relationships between
+            archival records and their assigned subject topics. The
+            analysis investigates topic frequency, network connectivity,
+            and the influence of generic visual descriptors on the
+            overall structure of the archive.
+          </p>
+        </div>
+
+        <div class="question">
+          How are scientific subjects connected across archival records,
+          and what can these connections reveal about the organization
+          and representation of historical scientific knowledge?
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-section">
+      <div class="container">
+        <div class="section-label">02 / Dataset at a Glance</div>
+        <h2>The archive in numbers</h2>
+
+        <div class="stats-grid">
+          <div class="stat">
+            <div class="stat-number">27,859</div>
+            <div class="stat-label">Unique archival records</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-number">428</div>
+            <div class="stat-label">Distinct subject topics</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-number">96,889</div>
+            <div class="stat-label">Record-topic associations</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-number">97</div>
+            <div class="stat-label">Connected components in full network</div>
+          </div>
+        </div>
+
+        <p class="stat-note">
+          Statistics describe the full-vocabulary network unless
+          otherwise indicated. The content-only network excludes
+          30 generic visual descriptors.
+        </p>
+      </div>
+    </section>
+
+    <section id="findings">
+      <div class="container">
+        <div class="section-label">03 / Key Findings</div>
+        <h2>What does the network reveal?</h2>
+
+        <div class="findings">
+          <article class="finding">
+            <div class="finding-number">FINDING 01</div>
+            <h3>Extensive subject classification</h3>
+            <p>
+              Approximately 92.7% of archival records are associated
+              with two or more subject topics. Three topics are the
+              most common number of associations per record.
+            </p>
+          </article>
+
+          <article class="finding">
+            <div class="finding-number">FINDING 02</div>
+            <h3>Generic descriptors drive connectivity</h3>
+            <p>
+              The topic Portraits appears in approximately 82% of
+              records. Thirty generic visual descriptors collectively
+              account for approximately 71% of all record-topic links.
+            </p>
+          </article>
+
+          <article class="finding">
+            <div class="finding-number">FINDING 03</div>
+            <h3>Removing generic terms reveals fragmentation</h3>
+            <p>
+              Excluding generic descriptors increases the number of
+              connected components from 97 to 12,817. Approximately
+              46% of records have no remaining content-topic
+              associations.
+            </p>
+          </article>
+
+          <article class="finding">
+            <div class="finding-number">FINDING 04</div>
+            <h3>Frequently represented content topics</h3>
+            <p>
+              Equipment and supplies, Meetings, Laboratories, Women
+              in science, and Blackboards are among the most frequently
+              assigned content topics.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="visualizations" class="stats-section">
+      <div class="container">
+        <div class="section-label">04 / Data Visualization</div>
+        <h2>Exploring the network</h2>
+
+        <p class="intro">
+          The following figures illustrate network structure and
+          subject-topic distributions. Together, they show how
+          metadata associations shape the organization of archival
+          records.
+        </p>
+
+        <div class="visualizations">
+
+          <figure class="figure">
+            <img src="network_sample.png"
+                 alt="Sample bipartite archival record and subject topic network">
+            <figcaption>
+              <strong>Figure 1. Network sample</strong>
+              A seeded sample of 12 subject topics and 150 archival
+              records, illustrating record-topic associations.
+            </figcaption>
+          </figure>
+
+          <figure class="figure">
+            <img src="degree_distributions.png"
+                 alt="Network degree distribution charts">
+            <figcaption>
+              <strong>Figure 2. Degree distributions</strong>
+              Distribution of connections across archival records
+              and subject-topic nodes.
+            </figcaption>
+          </figure>
+
+          <figure class="figure">
+            <img src="top_topics_content.png"
+                 alt="Most frequent content subject topics">
+            <figcaption>
+              <strong>Figure 3. Content-only topic frequency</strong>
+              Most frequently occurring subject topics after
+              excluding generic visual descriptors.
+            </figcaption>
+          </figure>
+
+          <figure class="figure">
+            <img src="top_topics_full.png"
+                 alt="Most frequent topics in the full vocabulary">
+            <figcaption>
+              <strong>Figure 4. Full-vocabulary topic frequency</strong>
+              Most frequently occurring subject topics before
+              filtering generic descriptors.
+            </figcaption>
+          </figure>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="methodology">
+      <div class="container">
+        <div class="section-label">05 / Methodology</div>
+        <h2>Constructing the network</h2>
+
+        <div class="intro">
+          <p>
+            The project uses a bipartite graph, a network containing
+            two distinct types of nodes. Archival records form one
+            node set, while subject topics form the other.
+          </p>
+        </div>
+
+        <div class="method-box">
+          <h3>Network construction</h3>
+          <ul class="method-list">
+            <li>
+              <strong>Record nodes:</strong> Represent unique archival
+              records identified through catalog metadata.
+            </li>
+            <li>
+              <strong>Topic nodes:</strong> Represent subject labels
+              assigned to archival records.
+            </li>
+            <li>
+              <strong>Edges:</strong> Represent an association between
+              a record and a cataloged subject topic.
+            </li>
+            <li>
+              <strong>Full vocabulary:</strong> Retains all 428
+              distinct subject topics.
+            </li>
+            <li>
+              <strong>Content-only vocabulary:</strong> Excludes
+              30 generic visual descriptors to examine the remaining
+              subject associations.
+            </li>
+          </ul>
+        </div>
+
+        <div class="method-box">
+          <h3>Analytical approach</h3>
+          <ul class="method-list">
+            <li>Network size and density.</li>
+            <li>Degree distributions and topic frequency.</li>
+            <li>Connected components and isolated nodes.</li>
+            <li>Comparison of full and filtered network structures.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="limitations">
+      <div class="container">
+        <div class="section-label">06 / Limitations</div>
+        <h2>Interpreting the results carefully</h2>
+
+        <div class="limitations-content">
+          <p>
+            This analysis reflects relationships recorded in archival
+            metadata rather than independently verified historical
+            relationships. An edge indicates that a subject topic was
+            assigned to a record during cataloging; it does not establish
+            historical collaboration, intellectual influence, or a
+            direct relationship between subjects.
+          </p>
+
+          <p>
+            The removal of 30 generic visual descriptors is based on a
+            subjective stoplist, and alternative filtering decisions
+            could produce different network structures. Semantically
+            similar labels, such as Family and Families, are not
+            consolidated, potentially fragmenting topic representation.
+            Missing or inconsistent metadata may also influence the
+            observed patterns.
+          </p>
+
+          <p>
+            Finally, the network visualization presents a seeded sample
+            of 12 topics and 150 archival records rather than the
+            complete network. It illustrates selected associations
+            rather than every relationship in the archive.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="resources">
+      <div class="container">
+        <div class="section-label">07 / Research Materials</div>
+        <h2>Explore the project</h2>
+
+        <p class="intro">
+          The complete analysis, including data preparation, network
+          construction, statistical calculations, and visualizations,
+          is documented in the accompanying Python notebook.
+        </p>
+
+        <div class="resources">
+          <a class="resource-link"
+             href="https://github.com/rebxkahhs/esva-network-analysis/blob/main/ESVA_Network_Analysis.ipynb">
+            View Python Notebook ↗
+          </a>
+
+          <a class="resource-link"
+             href="https://github.com/rebxkahhs/esva-network-analysis">
+            GitHub Repository ↗
+          </a>
+
+          <a class="resource-link"
+             href="README.md">
+            Project Documentation ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>Mapping Historical Scientific Knowledge</strong>
+      <p>
+        A network analysis of the Emilio Segrè Visual Archives.
+      </p>
+      <p>
+        Research project · 2026
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
