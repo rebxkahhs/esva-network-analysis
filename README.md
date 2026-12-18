@@ -5,7 +5,7 @@
 **Supported by and in collaboration with:** The American Institute of Physics & the Lab for Computing Cultural Heritage
 
 **View full interactive report:**
-<a href="https://rebxkahhs.github.io/esva-network-analysis/">
+<a href="https://rebxkahhs.github.io/esva-network-analysis/index.html">
    through this GitHub webpage
 </a>
 
