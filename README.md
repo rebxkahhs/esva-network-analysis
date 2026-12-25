@@ -10,7 +10,7 @@
 </a>
 
 
-**View Notebook:** [`ESVA_Network_Analysis.ipynb`](ESVA_Network_Analysis.ipynb)
+**View reproducible notebook:** [`ESVA_Network_Analysis.ipynb`](ESVA_Network_Analysis.ipynb)
 
 ## Summary
 How are scientific subjects connected across historical archival records, and what can these connections reveal about the organization and representation of scientific knowledge?
