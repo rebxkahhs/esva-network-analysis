@@ -49,6 +49,47 @@ The notebook also includes visualizations of the network structure and the distr
 
 [Top topics](top_topics_content.png)
 
+
+---
+
+## VISUAL EXPLORATIONS
+
+The following visualizations illustrate how archival records are connected through subject metadata, how topics are distributed across the collection, and how cataloging choices influence the resulting network structure.
+
+### 01. Archival Record–Topic Network
+
+<p align="center">
+  <img src="network_sample.png" alt="Bipartite network connecting sampled archival records with subject topics" width="900">
+</p>
+
+*Figure 1. Bipartite network visualization of 150 sampled archival records and 12 frequently occurring content topics. Blue circles represent archival records; orange squares represent subject topics. Connections indicate metadata associations.*
+
+### 02. Network Degree Distributions
+
+<p align="center">
+  <img src="degree_distributions.png" alt="Record and topic degree distributions" width="900">
+</p>
+
+*Figure 2. Distribution of record-level and topic-level connections. The left panel shows how many subject topics are assigned to each record; the right panel shows how frequently topics appear across archival records.*
+
+### 03. Most Frequent Content Topics
+
+<p align="center">
+  <img src="top_topics_content.png" alt="Top 20 content topics after removing generic visual descriptors" width="900">
+</p>
+
+*Figure 3. Twenty most frequent content topics after removing 30 generic visual descriptors. Equipment and supplies, Meetings, and Laboratories appear among the most frequently assigned content categories.*
+
+### 04. Full Metadata Vocabulary
+
+<p align="center">
+  <img src="top_topics_full.png" alt="Top 20 subject topics in the full ESVA metadata vocabulary" width="900">
+</p>
+
+*Figure 4. Comparison of frequently occurring generic visual descriptors and content topics in the ESVA metadata. This visualization illustrates how cataloging vocabulary influences the apparent distribution of subject representation.*
+
+---
+
 ## Limitations and Interpretation
 
 This analysis describes relationships encoded in archival metadata rather than independently verified historical relationships. An edge indicates that a subject topic was assigned to a record during cataloging; it does not establish collaboration, intellectual influence, or a direct historical connection.
