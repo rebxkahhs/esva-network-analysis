@@ -42,14 +42,6 @@ The analysis examines how subject topics are distributed across the archive, whi
 4. **Leading content topics:** Equipment and supplies (3,329 records), Meetings (1,825), Laboratories (1,663), Women in science (1,477), Blackboards (1,137).
 5. **Small pockets** form around rare topics (e.g., Air pollution, Rock climbing, PT-symmetry).
 
-   
-The notebook also includes visualizations of the network structure and the distribution of frequently occurring content topics as seen below:
-
-[Network sample](network_sample.png)
-
-[Top topics](top_topics_content.png)
-
-
 ---
 
 ## VISUAL EXPLORATIONS
