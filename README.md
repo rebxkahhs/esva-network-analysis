@@ -6,7 +6,7 @@
 
 **View full interactive report**
 <a href="https://rebxkahhs.github.io/esva-network-analysis/index.html">
-   through this GitHub webpage
+   through this website
 </a>
 
 
